@@ -21,13 +21,21 @@ public class d01 {
                 map.computeIfPresent(n, (k, v) -> v + 1);
             }
             sc.close();
-            var res = map.entrySet()
+            var res1 = map.entrySet()
                     .stream()
                     .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
                     .limit(3)
                     .map(Map.Entry::getKey)
                     .reduce(1, (a, b) -> a * b);
-            System.out.println(res);
+            System.out.println(res1);
+
+            var res2 = map.entrySet()
+                    .stream()
+                    .sorted(Map.Entry.comparingByValue())
+                    .limit(3)
+                    .map(Map.Entry::getKey)
+                    .reduce(1, (a, b) -> a * b);
+            System.out.println(res2);
         } catch (FileNotFoundException e) {
             System.err.println("no such file found");
         }
