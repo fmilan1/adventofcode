@@ -19,8 +19,7 @@ class d02 {
             int repeats = 0;
             for (int i = 0; i < program.length(); i++) {
                 do {
-                    pos++;
-                    if (pos >= waypoints.length()) {
+                    if (++pos >= waypoints.length()) {
                         pos %= waypoints.length();
                         repeats++;
                     }
