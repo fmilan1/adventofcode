@@ -31,5 +31,28 @@ class d03 {
             }
         }
         System.out.println(sqaures);
+
+        int sqaures2 = 0;
+        for (int i = 0; i < map.length; i++) {
+            for (int j = 0; j < map[i].length; j++) {
+                if (map[i][j] == '#') {
+                    int di = 0;
+                    int dj = 1;
+                    while (i + di < map.length && j + dj < map[i].length) {
+                        if (i + di >= map.length || j + dj > map[i].length || i + dj >= map.length || j - di < 0 || i + dj + di >= map.length || j - di + dj < 0) {
+                        } else if (map[i + di][j + dj] == '#' && map[i + dj][j - di] == '#'
+                                && map[i + dj + di][j - di + dj] == '#') {
+                            sqaures2++;
+                        }
+                        dj++;
+                        if (j + dj >= map[i].length) {
+                            dj = 1;
+                            di++;
+                        }
+                    }
+                }
+            }
+        }
+        System.out.println(sqaures2);
     }
 }
