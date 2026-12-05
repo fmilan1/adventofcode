@@ -29,6 +29,39 @@ class d04 {
             sum += kv.getValue()[0] * kv.getValue()[1];
         }
         System.out.println(sum);
+
+        String longBarcode = String.join("\n", lines);
+        longBarcode = longBarcode.replace("\n", "");
+        foo2(longBarcode);
+    }
+
+    static void foo2(String barcode) {
+        barcode = barcode.replace("?", ".");
+        String goodPattern = "";
+        for (int i = 1; i < barcode.length(); i++) {
+            String pattern = barcode.substring(0, i);
+            String replaced = barcode.replaceFirst(pattern, "");
+            int j = 0;
+            int k = 0;
+            boolean good = true;
+            while (good) {
+                if (pattern.charAt(j) == '.' || replaced.charAt(k) == '.' || pattern.charAt(j) == replaced.charAt(k)) {
+                    j++;
+                    j %= pattern.length();
+                    k++;
+                    if (k >= replaced.length()) {
+                        break;
+                    }
+                } else {
+                    good = false;
+                }
+            }
+            if (good) {
+                goodPattern = String.valueOf(pattern);
+                break;
+            }
+        }
+        System.out.println(goodPattern.length());
     }
 
     static void foo(String barcode, Map<String, Integer[]> shortest) {
