@@ -34,6 +34,27 @@ class d06 {
         return s;
     }
 
+    static int bfs(int n, int end, Map<Integer, List<Integer>> connections) {
+        Set<Integer> seen = new HashSet<>();
+        List<Integer[]> queue = new ArrayList<>();
+        queue.add(new Integer[] { n, 0 });
+        seen.add(n);
+        while (true) {
+            Integer[] currentPair = queue.removeFirst();
+            int current = currentPair[0];
+            int step = currentPair[1];
+            if (current == end) {
+                return step;
+            }
+            for (var neighbour : connections.get(current)) {
+                if (!seen.contains(neighbour)) {
+                    queue.add(new Integer[] { neighbour, step + 1 });
+                    seen.add(neighbour);
+                }
+            }
+        }
+    }
+
     public static void main(String[] args) throws IOException {
         if (args.length != 1) {
             System.err.println("add input file as argument!");
@@ -64,5 +85,35 @@ class d06 {
                 break;
             }
         }
+
+        // part two
+
+        int lookingFor = args[0].equals("input.txt") ? 2026 : 6;
+        var fixedPos = new Integer[] { 47, 30 };
+        var p = getPos(1, connections);
+        int diffRow = fixedPos[0] - p[0];
+        int diffCol = fixedPos[1] - p[1];
+
+        var posOfLookingFor = getPos(lookingFor, connections);
+        System.out.println(posOfLookingFor[0] + diffRow + "," + (posOfLookingFor[1] + diffCol));
+    }
+
+    static Integer[] getPos(int lookingFor, Map<Integer, List<Integer>> connections) {
+        Integer[] corners = new Integer[4];
+        int foundCorners = 0;
+        for (var kv : connections.entrySet()) {
+            if (kv.getValue().size() == 2) {
+                corners[foundCorners++] = kv.getKey();
+            }
+        }
+        int corner1 = corners[3];
+        int corner2 = corners[1];
+        int d1 = bfs(corner1, lookingFor, connections);
+        int d2 = bfs(corner2, lookingFor, connections);
+        int size = (int) Math.sqrt(connections.size());
+        int row = (d1 - d2 + (size - 1)) / 2;
+        int col = (d1 + d2 - (size - 1)) / 2;
+
+        return new Integer[] { row, col };
     }
 }
