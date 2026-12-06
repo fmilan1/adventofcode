@@ -10,7 +10,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 class d06 {
-    static int distance(int n, Map<Integer, List<Integer>> connections) {
+    static int farthestDistance(int n, Map<Integer, List<Integer>> connections) {
         Set<Integer> seen = new HashSet<>();
         List<Integer[]> queue = new ArrayList<>();
         queue.add(new Integer[] { n, 0 });
@@ -59,7 +59,7 @@ class d06 {
 
         int size = (int) Math.sqrt(connections.size());
         for (var kv : connections.entrySet()) {
-            if (distance(kv.getKey(), connections) == size - 1) {
+            if (farthestDistance(kv.getKey(), connections) == size - 1) {
                 System.out.println(kv.getKey());
                 break;
             }
